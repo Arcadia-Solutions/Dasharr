@@ -30,3 +30,23 @@ env_logger = "0.11.8"
 soa_derive = "0.14.0"
 tokio-cron-scheduler = "0.14"
 once_cell = "1.19"
+
+[lints.rust]
+unreachable_pub = "warn"
+
+[lints.clippy]
+allow_attributes = "warn"
+unused_async = "warn"
+unused_self = "warn"
+needless_pass_by_value = "warn"
+unwrap_used = "warn"
+expect_used = "warn"
+allow_attributes_without_reason = "warn"
+dbg_macro = "warn"
+todo = "warn"
+print_stdout = "warn"
+print_stderr = "warn"
+indexing_slicing = "warn"
+manual_let_else = "warn"
+redundant_clone = "warn"
+match_same_arms = "warn"

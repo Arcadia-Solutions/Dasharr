@@ -10,7 +10,7 @@ pub async fn run_periodic_tasks(arc: Arc<Dasharr>) -> Result<(), Box<dyn std::er
         let pool_1 = Arc::clone(&arc.pool);
         Box::pin(async move {
             if let Err(e) = scrape_indexers(&pool_1).await {
-                eprintln!("Error in periodic task scrape_indexers: {e}");
+                log::error!("Error in periodic task scrape_indexers: {e}");
             }
         })
     }) {

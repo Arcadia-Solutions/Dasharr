@@ -10,7 +10,7 @@ use crate::{
 };
 
 #[derive(Debug, Deserialize)]
-#[allow(dead_code)]
+#[expect(dead_code, reason = "mirrors the full API response")]
 struct BlutopiaUserData {
     username: String,
     group: String,
@@ -33,16 +33,7 @@ impl Scraper for BlutopiaScraper {
         indexer: Indexer,
         client: &reqwest::Client,
     ) -> Result<UserProfileScraped> {
-        let api_key = indexer
-            .auth_data
-            .get("api_key")
-            .ok_or("BLU API key not found")
-            .map_err(|e| Error::CouldNotScrapeIndexer(e.into()))?
-            .get("value")
-            .ok_or("BLU API key value not found")
-            .map_err(|e| Error::CouldNotScrapeIndexer(e.into()))?
-            .as_str()
-            .unwrap();
+        let api_key = indexer.auth_value("api_key")?;
 
         let res = client
             .get("https://blutopia.cc/api/user")

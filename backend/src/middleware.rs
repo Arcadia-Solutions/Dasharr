@@ -29,6 +29,7 @@ pub async fn authenticate_user(
     req: ServiceRequest,
     api_key: ApiKey,
 ) -> std::result::Result<ServiceRequest, (actix_web::Error, ServiceRequest)> {
+    #[expect(clippy::expect_used, reason = "registered on the app at startup")]
     let arc = req.app_data::<Data<Dasharr>>().expect("app data set");
 
     if api_key.0 != arc.env.api_key {

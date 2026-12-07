@@ -87,26 +87,8 @@ impl Scraper for AnthelionScraper {
         let res = client
             .post(format!(
                 "https://anthelion.me/api.php?action=user&method=getuserinfo&apikey={}&type=id&user={}",
-                indexer
-                    .auth_data
-                    .get("api_key")
-                    .ok_or("ANT API key not found")
-                    .map_err(|e| Error::CouldNotScrapeIndexer(e.into()))?
-                    .get("value")
-                    .ok_or("ANT API key value not found")
-                    .map_err(|e| Error::CouldNotScrapeIndexer(e.into()))?
-                    .as_str()
-                    .unwrap(),
-                indexer
-                    .auth_data
-                    .get("user_id")
-                    .ok_or("ANT user id not found")
-                    .map_err(|e| Error::CouldNotScrapeIndexer(e.into()))?
-                    .get("value")
-                    .ok_or("ANT user id value not found")
-                    .map_err(|e| Error::CouldNotScrapeIndexer(e.into()))?
-                    .as_str()
-                    .unwrap()
+                indexer.auth_value("api_key")?,
+                indexer.auth_value("user_id")?
             ))
             .send()
             .await
@@ -118,12 +100,12 @@ impl Scraper for AnthelionScraper {
             .map_err(|e| Error::CouldNotScrapeIndexer(e.to_string()))?;
         let response = serde_json::from_str::<AnthelionResponse>(&body)
             .map_err(|e| Error::CouldNotScrapeIndexer(e.to_string()))?;
-        if response.response.is_none() {
+        let Some(data) = response.response else {
             return Err(Error::CouldNotScrapeIndexer(
                 response.error.unwrap_or(response.status),
             ));
-        }
+        };
 
-        Ok(response.response.unwrap().into())
+        Ok(data.into())
     }
 }

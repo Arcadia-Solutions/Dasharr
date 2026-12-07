@@ -49,19 +49,7 @@ impl Scraper for HDFScraper {
     ) -> Result<UserProfileScraped> {
         let res = client
             .get("https://hdf.world/api.php?endpoint=self")
-            .header(
-                "X-Api-Key",
-                indexer
-                    .auth_data
-                    .get("api_key")
-                    .ok_or("HDF API key not found")
-                    .map_err(|e| Error::CouldNotScrapeIndexer(e.into()))?
-                    .get("value")
-                    .ok_or("HDF API key value not found")
-                    .map_err(|e| Error::CouldNotScrapeIndexer(e.into()))?
-                    .as_str()
-                    .unwrap(),
-            )
+            .header("X-Api-Key", indexer.auth_value("api_key")?)
             .send()
             .await
             .map_err(|e| Error::CouldNotScrapeIndexer(e.to_string()))?;

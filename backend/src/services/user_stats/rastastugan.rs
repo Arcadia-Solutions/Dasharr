@@ -21,16 +21,7 @@ impl Scraper for RastastuganScraper {
         let res = client
             .get(format!(
                 "https://rastastugan.org/api/user?api_token={}",
-                indexer
-                    .auth_data
-                    .get("api_key")
-                    .ok_or("Rastastugan API key not found")
-                    .map_err(|e| Error::CouldNotScrapeIndexer(e.into()))?
-                    .get("value")
-                    .ok_or("Rastastugan API key value not found")
-                    .map_err(|e| Error::CouldNotScrapeIndexer(e.into()))?
-                    .as_str()
-                    .unwrap()
+                indexer.auth_value("api_key")?
             ))
             .send()
             .await

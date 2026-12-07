@@ -11,8 +11,7 @@ impl ConnectionPool {
         let pool = PgPoolOptions::new()
             .max_connections(5)
             .connect(db_uri)
-            .await
-            .expect("Error building a connection pool");
+            .await?;
 
         Ok(Self(pool))
     }

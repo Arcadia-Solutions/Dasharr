@@ -12,12 +12,16 @@ use utoipa::OpenApi;
 use utoipa_swagger_ui::SwaggerUi;
 
 #[tokio::main]
+#[expect(
+    clippy::expect_used,
+    reason = "startup can not go on without it, aborting surfaces the misconfiguration right away"
+)]
 async fn main() -> std::io::Result<()> {
     if env::var("ENV").unwrap_or("".to_string()) != "Docker" {
         dotenvy::from_filename(".env").expect("error while loading env from .env file");
     }
     env_logger::init_from_env(env_logger::Env::default().default_filter_or("debug"));
-    let env = Env::init_from_env().unwrap();
+    let env = Env::init_from_env().expect("could not load env config");
     let pool = Arc::new(
         ConnectionPool::try_new(&env.database_url)
             .await
@@ -33,7 +37,7 @@ async fn main() -> std::io::Result<()> {
 
     let web_server_port = env::var("WEB_SERVER_PORT").expect("WEB_SERVER_PORT must be set");
     let server_url = format!("127.0.0.1:{web_server_port}").to_string();
-    println!("Server running at http://{server_url}");
+    log::info!("Server running at http://{server_url}");
 
     let server = HttpServer::new(move || {
         let cors = Cors::permissive();
@@ -52,7 +56,7 @@ async fn main() -> std::io::Result<()> {
 
     let arc_2 = Arc::new(Dasharr::new(Arc::clone(&pool), env.clone()));
     if let Err(e) = run_periodic_tasks(arc_2).await {
-        eprintln!("Error running cron tasks: {e:?}");
+        log::error!("Error running cron tasks: {e:?}");
     }
 
     server.await

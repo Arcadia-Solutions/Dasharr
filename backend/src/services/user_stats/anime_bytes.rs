@@ -96,19 +96,7 @@ impl Scraper for AnimeBytesScraper {
     ) -> Result<UserProfileScraped> {
         let res = client
             .get("https://animebytes.tv/api/stats/personal")
-            .header(
-                "Authorization",
-                indexer
-                    .auth_data
-                    .get("api_key")
-                    .ok_or("AB API key not found")
-                    .map_err(|e| Error::CouldNotScrapeIndexer(e.to_string()))?
-                    .get("value")
-                    .ok_or("AB API key value not found")
-                    .map_err(|e| Error::CouldNotScrapeIndexer(e.to_string()))?
-                    .as_str()
-                    .unwrap(),
-            )
+            .header("Authorization", indexer.auth_value("api_key")?)
             .send()
             .await
             .map_err(|e| Error::CouldNotScrapeIndexer(e.to_string()))?;

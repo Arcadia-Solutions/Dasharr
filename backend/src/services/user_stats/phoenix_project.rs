@@ -173,26 +173,8 @@ impl Scraper for PhoenixProjectScraper {
         indexer: Indexer,
         client: &reqwest::Client,
     ) -> Result<UserProfileScraped> {
-        let user_id = indexer
-            .auth_data
-            .get("user_id")
-            .ok_or("phoenix project user_id not found")
-            .map_err(|e| Error::CouldNotScrapeIndexer(e.into()))?
-            .get("value")
-            .ok_or("phoenix project user_id value not found")
-            .map_err(|e| Error::CouldNotScrapeIndexer(e.into()))?
-            .as_str()
-            .unwrap();
-        let api_key = indexer
-            .auth_data
-            .get("api_key")
-            .ok_or("phoenix project API key not found")
-            .map_err(|e| Error::CouldNotScrapeIndexer(e.into()))?
-            .get("value")
-            .ok_or("phoenix project API key value not found")
-            .map_err(|e| Error::CouldNotScrapeIndexer(e.into()))?
-            .as_str()
-            .unwrap();
+        let user_id = indexer.auth_value("user_id")?;
+        let api_key = indexer.auth_value("api_key")?;
         let res = client
             .get(format!(
                 "https://phoenixproject.app/ajax.php?action=user&id={}",
@@ -209,12 +191,12 @@ impl Scraper for PhoenixProjectScraper {
 
         let response = serde_json::from_str::<PhoenixProjectProfileResponse>(&body)
             .map_err(|e| Error::CouldNotScrapeIndexer(e.to_string()))?;
-        if response.status != "success" {
+        let Some(response_data) = response.response.filter(|_| response.status == "success") else {
             return Err(Error::CouldNotScrapeIndexer(
                 response.error.unwrap_or(response.status),
             ));
-        }
-        let mut profile: UserProfileScraped = response.response.unwrap().into();
+        };
+        let mut profile: UserProfileScraped = response_data.into();
 
         // bonus points are only available on another endpoint
         let res = client
@@ -229,12 +211,11 @@ impl Scraper for PhoenixProjectScraper {
             .map_err(|e| Error::CouldNotScrapeIndexer(e.to_string()))?;
         let response = serde_json::from_str::<PhoenixProjectIndexResponse>(&body)
             .map_err(|e| Error::CouldNotScrapeIndexer(e.to_string()))?;
-        if response.status != "success" {
+        let Some(index) = response.response.filter(|_| response.status == "success") else {
             return Err(Error::CouldNotScrapeIndexer(
                 response.error.unwrap_or(response.status),
             ));
-        }
-        let index = response.response.unwrap();
+        };
         profile.bonus_points = Some(index.userstats.bonus_points);
         profile.bonus_points_per_hour = Some(index.userstats.bonus_points_per_hour);
 

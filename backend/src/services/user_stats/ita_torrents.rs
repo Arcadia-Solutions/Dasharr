@@ -21,16 +21,7 @@ impl Scraper for ItaTorrentsScraper {
         let res = client
             .get(format!(
                 "https://itatorrents.xyz/api/user?api_token={}",
-                indexer
-                    .auth_data
-                    .get("api_key")
-                    .ok_or("ItaTorrents API key not found")
-                    .map_err(|e| Error::CouldNotScrapeIndexer(e.into()))?
-                    .get("value")
-                    .ok_or("ItaTorrents API key value not found")
-                    .map_err(|e| Error::CouldNotScrapeIndexer(e.into()))?
-                    .as_str()
-                    .unwrap()
+                indexer.auth_value("api_key")?
             ))
             .send()
             .await

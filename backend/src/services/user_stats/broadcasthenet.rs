@@ -46,10 +46,9 @@ impl From<UserProfileScrapedContent> for UserProfileScraped {
             bonus_points: Some(
                 wrapper
                     .bonus_points
-                    .split_once('.')
-                    .unwrap()
-                    .0
-                    .parse()
+                    .split('.')
+                    .next()
+                    .and_then(|integer_part| integer_part.parse().ok())
                     .unwrap_or(0),
             ),
             class: wrapper.class,
@@ -77,19 +76,7 @@ impl Scraper for BroadcasthenetScraper {
         let res = client
             .post("https://api.broadcasthe.net/")
             .json(&BroadcasthenetRequestBody {
-                params: vec![
-                    indexer
-                        .auth_data
-                        .get("api_key")
-                        .ok_or("btn API key not found")
-                        .map_err(|e| Error::CouldNotScrapeIndexer(e.into()))?
-                        .get("value")
-                        .ok_or("btn API key value not found")
-                        .map_err(|e| Error::CouldNotScrapeIndexer(e.into()))?
-                        .as_str()
-                        .unwrap()
-                        .to_string(),
-                ],
+                params: vec![indexer.auth_value("api_key")?.to_string()],
                 id: 1,
                 jsonrpc: "2.0".to_string(),
                 method: "userInfo".to_string(),
@@ -106,12 +93,12 @@ impl Scraper for BroadcasthenetScraper {
             .map_err(|e| Error::CouldNotScrapeIndexer(e.to_string()))?;
         let response = serde_json::from_str::<BroadcasthenetResponse>(&body)
             .map_err(|e| Error::CouldNotScrapeIndexer(e.to_string()))?;
-        if response.result.is_none() {
+        let Some(data) = response.result else {
             return Err(Error::CouldNotScrapeIndexer(
                 response.error.unwrap_or(BTNError { message: body }).message,
             ));
-        }
+        };
 
-        Ok(response.result.unwrap().into())
+        Ok(data.into())
     }
 }

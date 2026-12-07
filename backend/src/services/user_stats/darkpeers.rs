@@ -21,16 +21,7 @@ impl Scraper for DarkPeersScraper {
         let res = client
             .get(format!(
                 "https://darkpeers.org/api/user?api_token={}",
-                indexer
-                    .auth_data
-                    .get("api_key")
-                    .ok_or("DarkPeers API key not found")
-                    .map_err(|e| Error::CouldNotScrapeIndexer(e.into()))?
-                    .get("value")
-                    .ok_or("DarkPeers API key value not found")
-                    .map_err(|e| Error::CouldNotScrapeIndexer(e.into()))?
-                    .as_str()
-                    .unwrap()
+                indexer.auth_value("api_key")?
             ))
             .send()
             .await

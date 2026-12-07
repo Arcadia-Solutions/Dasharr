@@ -89,19 +89,7 @@ impl Scraper for MyAnonamouseScraper {
             .get("https://www.myanonamouse.net/jsonLoad.php")
             .header(
                 "cookie",
-                format!(
-                    "mam_id={}",
-                    indexer
-                        .auth_data
-                        .get("mam_id")
-                        .ok_or("MAM id key not found")
-                        .map_err(|e| Error::CouldNotScrapeIndexer(e.into()))?
-                        .get("value")
-                        .ok_or("MAM id key value not found")
-                        .map_err(|e| Error::CouldNotScrapeIndexer(e.into()))?
-                        .as_str()
-                        .unwrap()
-                ),
+                format!("mam_id={}", indexer.auth_value("mam_id")?),
             )
             .send()
             .await

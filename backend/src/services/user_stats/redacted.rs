@@ -135,30 +135,9 @@ impl Scraper for RedactedScraper {
         let res = client
             .get(format!(
                 "https://redacted.sh/ajax.php?action=user&id={}",
-                indexer
-                    .auth_data
-                    .get("user_id")
-                    .ok_or("redacted user_id not found")
-                    .map_err(|e| Error::CouldNotScrapeIndexer(e.into()))?
-                    .get("value")
-                    .ok_or("redacted user_id value not found")
-                    .map_err(|e| Error::CouldNotScrapeIndexer(e.into()))?
-                    .as_str()
-                    .unwrap()
+                indexer.auth_value("user_id")?
             ))
-            .header(
-                "Authorization",
-                indexer
-                    .auth_data
-                    .get("api_key")
-                    .ok_or("redacted API key not found")
-                    .map_err(|e| Error::CouldNotScrapeIndexer(e.into()))?
-                    .get("value")
-                    .ok_or("redacted API key value not found")
-                    .map_err(|e| Error::CouldNotScrapeIndexer(e.into()))?
-                    .as_str()
-                    .unwrap(),
-            )
+            .header("Authorization", indexer.auth_value("api_key")?)
             .send()
             .await
             .map_err(|e| Error::CouldNotScrapeIndexer(e.to_string()))?;
@@ -170,12 +149,12 @@ impl Scraper for RedactedScraper {
         let response = serde_json::from_str::<RedactedResponse>(&body)
             .map_err(|e| Error::CouldNotScrapeIndexer(e.to_string()))?;
 
-        if response.status != "success" {
+        let Some(data) = response.response.filter(|_| response.status == "success") else {
             return Err(Error::CouldNotScrapeIndexer(
                 response.error.unwrap_or(response.status),
             ));
-        }
+        };
 
-        Ok(response.response.unwrap().into())
+        Ok(data.into())
     }
 }

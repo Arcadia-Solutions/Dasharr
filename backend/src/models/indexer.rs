@@ -37,6 +37,16 @@ pub struct Indexer {
     pub error: Option<String>,
 }
 
+impl Indexer {
+    pub fn auth_value(&self, key: &str) -> Result<&str> {
+        self.auth_data
+            .get(key)
+            .and_then(|item| item.get("value"))
+            .and_then(Value::as_str)
+            .ok_or_else(|| Error::CouldNotScrapeIndexer(format!("{} {key} not found", self.name)))
+    }
+}
+
 #[derive(Debug, Serialize, Deserialize, ToSchema)]
 pub struct IndexerEnriched {
     pub id: i32,
