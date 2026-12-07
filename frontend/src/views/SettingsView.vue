@@ -6,7 +6,7 @@
       </TabList>
       <TabPanels>
         <TabPanel value="0">
-          <IndexersTable />
+          <IndexerCards />
         </TabPanel>
       </TabPanels>
     </Tabs>
@@ -19,7 +19,7 @@ import TabList from 'primevue/tablist'
 import Tab from 'primevue/tab'
 import TabPanels from 'primevue/tabpanels'
 import TabPanel from 'primevue/tabpanel'
-import IndexersTable from '@/components/settings/IndexersTable.vue'
+import IndexerCards from '@/components/settings/IndexerCards.vue'
 </script>
 
 <style scoped>

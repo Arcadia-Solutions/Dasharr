@@ -1,7 +1,8 @@
 use utoipa::OpenApi;
 
 use crate::handlers::user_stats::get_user_stats::GetUserStatsQuery;
-use crate::models::user_stats::StatsInterval;
+use crate::handlers::user_stats::get_user_stats_overview::GetUserStatsOverviewQuery;
+use crate::models::user_stats::{StatMetric, StatsInterval};
 
 #[derive(OpenApi)]
 #[openapi(
@@ -14,8 +15,14 @@ use crate::models::user_stats::StatsInterval;
         crate::handlers::indexers::toggle_indexer::exec,
         crate::handlers::user_stats::scrape_user_stats::exec,
         crate::handlers::user_stats::get_user_stats::exec,
+        crate::handlers::user_stats::get_user_stats_overview::exec,
         crate::handlers::user_stats::get_user_stats_prometheus::exec,
     ),
-    components(schemas(GetUserStatsQuery, StatsInterval),)
+    components(schemas(
+        GetUserStatsQuery,
+        GetUserStatsOverviewQuery,
+        StatsInterval,
+        StatMetric
+    ),)
 )]
 pub struct ApiDoc;

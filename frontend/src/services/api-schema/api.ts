@@ -19,6 +19,21 @@ export interface AuthItem {
     'explanation': string;
     'value': string;
 }
+export interface GetUserStatsOverviewQuery {
+    'date_from': string;
+    'date_to': string;
+    /**
+     * Comma-separated list of indexer IDs
+     */
+    'indexer_ids': string;
+    'interval': StatsInterval;
+    /**
+     * The stat to return a series for
+     */
+    'metric': StatMetric;
+}
+
+
 export interface GetUserStatsQuery {
     'date_from': string;
     'date_to': string;
@@ -26,7 +41,10 @@ export interface GetUserStatsQuery {
      * Comma-separated list of indexer IDs
      */
     'indexer_ids': string;
+    'interval': StatsInterval;
 }
+
+
 export interface Indexer {
     'auth_data': { [key: string]: AuthItem; };
     'enabled': boolean;
@@ -41,11 +59,78 @@ export interface IndexerEnriched {
     'last_scraped_at': string;
     'name': string;
 }
+/**
+ * What a home page card needs: one series to plot, and a few summary values
+ */
+export interface IndexerOverview {
+    'bonus_points'?: ValueChange | null;
+    'indexer_id': number;
+    'metric'?: ValueChange | null;
+    'ratio'?: ValueChange | null;
+    'scraped_at': Array<string>;
+    /**
+     * The requested metric, one value per interval
+     */
+    'values': Array<number | null>;
+    /**
+     * Last known warning status in the period
+     */
+    'warned'?: boolean | null;
+}
 export interface IndexerStats {
     'indexer_id': number;
     'profile': UserProfileScrapedVec;
     'scraped_at': Array<string>;
 }
+/**
+ * Numeric stats that can be plotted on the overview cards
+ */
+
+export const StatMetric = {
+    Uploaded: 'uploaded',
+    UploadedReal: 'uploaded_real',
+    Downloaded: 'downloaded',
+    DownloadedReal: 'downloaded_real',
+    Ratio: 'ratio',
+    SeedSize: 'seed_size',
+    Seeding: 'seeding',
+    Leeching: 'leeching',
+    Snatched: 'snatched',
+    UploadedTorrents: 'uploaded_torrents',
+    AverageSeedTime: 'average_seed_time',
+    BonusPoints: 'bonus_points',
+    BonusPointsPerHour: 'bonus_points_per_hour',
+    RequestsFilled: 'requests_filled',
+    RequestsVoted: 'requests_voted',
+    Posts: 'posts',
+    TorrentComments: 'torrent_comments',
+    CollagesContrib: 'collages_contrib',
+    CollagesStarted: 'collages_started',
+    Invited: 'invited',
+    Groups: 'groups',
+    RankOverall: 'rank_overall',
+    RankUploaded: 'rank_uploaded',
+    RankDownloaded: 'rank_downloaded',
+    RankUploads: 'rank_uploads',
+    RankRequests: 'rank_requests',
+    RankBounty: 'rank_bounty',
+    RankPosts: 'rank_posts',
+    RankArtists: 'rank_artists'
+} as const;
+
+export type StatMetric = typeof StatMetric[keyof typeof StatMetric];
+
+
+
+export const StatsInterval = {
+    Day: 'day',
+    Week: 'week',
+    Month: 'month'
+} as const;
+
+export type StatsInterval = typeof StatsInterval[keyof typeof StatsInterval];
+
+
 export interface UpdatedIndexer {
     'auth_data': { [key: string]: AuthItem; };
     'id': number;
@@ -195,6 +280,13 @@ export interface UserProfileScrapedVec {
      */
     'warned': Array<boolean | null>;
 }
+/**
+ * Latest value in the period, and how much it changed since the first one
+ */
+export interface ValueChange {
+    'change': number;
+    'current': number;
+}
 
 
 
@@ -275,7 +367,7 @@ export interface GetUserStatsRequest {
     'indexer_ids': string;
     'date_from': string;
     'date_to': string;
-    'interval': string;
+    'interval': StatsInterval;
 }
 
 
@@ -285,6 +377,27 @@ export const getUserStats = async (request: GetUserStatsRequest, options?: RawAx
         url: `/api/user-stats`,
         method: 'GET',
         params: { 'indexer_ids': request['indexer_ids'], 'date_from': request['date_from'], 'date_to': request['date_to'], 'interval': request['interval'] },
+        ...options
+    });
+    return response.data;
+};
+
+
+export interface GetUserStatsOverviewRequest {
+    'indexer_ids': string;
+    'date_from': string;
+    'date_to': string;
+    'interval': StatsInterval;
+    'metric': StatMetric;
+}
+
+
+
+export const getUserStatsOverview = async (request: GetUserStatsOverviewRequest, options?: RawAxiosRequestConfig): Promise<Array<IndexerOverview>> => {
+    const response = await globalAxios.request<Array<IndexerOverview>>({
+        url: `/api/user-stats/overview`,
+        method: 'GET',
+        params: { 'indexer_ids': request['indexer_ids'], 'date_from': request['date_from'], 'date_to': request['date_to'], 'interval': request['interval'], 'metric': request['metric'] },
         ...options
     });
     return response.data;

@@ -1,6 +1,9 @@
 @import './base.css';
 @import 'primeicons/primeicons.css';
 
+:root {
+  --negative-color: #f97316;
+}
 #app {
   background-color: #2d2d2d;
   color: white;
@@ -29,4 +32,26 @@
 }
 .p-multiselect-token {
   margin: 0.1rem;
+}
+.card {
+  display: block;
+  background-color: var(--background-primary);
+  border: 1px solid #ffffff10;
+  border-radius: 12px;
+  padding: 16px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+a.card:hover {
+  border-color: var(--p-primary-color);
+}
+.muted {
+  opacity: 0.6;
+}
+.good {
+  color: var(--p-primary-color);
+}
+.bad {
+  color: var(--negative-color);
 }

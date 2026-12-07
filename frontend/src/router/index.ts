@@ -15,6 +15,11 @@ const router = createRouter({
       component: HomeView,
     },
     {
+      path: '/indexer/:id',
+      name: 'Indexer',
+      component: () => import('../views/IndexerView.vue'),
+    },
+    {
       path: '/settings',
       name: 'Settings',
       component: () => import('../views/SettingsView.vue'),
