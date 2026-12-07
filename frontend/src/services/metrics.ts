@@ -109,14 +109,10 @@ export const formatMetric = (key: MetricKey, value: number | null, signed = fals
   return signed && value > 0 ? `+${text}` : text
 }
 
-/** Ranks: a smaller number is a better place */
-export const lowerIsBetter = (key: MetricKey) => key.startsWith('rank_')
-
 /** 'good', 'bad' or '' (no change), for the .good/.bad colour classes */
-export const trendClass = (key: MetricKey, change: number) => (change === 0 ? '' : change > 0 !== lowerIsBetter(key) ? 'good' : 'bad')
+export const trendClass = (change: number) => (change === 0 ? '' : change > 0 ? 'good' : 'bad')
 
-/** Column colours for per-interval changes: good changes in the accent colour */
-export const trendColors = (key: MetricKey) =>
-  lowerIsBetter(key) ? { color: negativeColor(), negativeColor: accentColor() } : { color: accentColor(), negativeColor: negativeColor() }
+/** Column colours for per-interval changes: increases in the accent colour */
+export const trendColors = () => ({ color: accentColor(), negativeColor: negativeColor() })
 
 export const hasChange = (values: (number | null)[]): boolean => gains(values).some((g) => g !== null && g !== 0)

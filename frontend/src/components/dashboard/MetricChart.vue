@@ -26,7 +26,7 @@ const options = computed<Options>(() => {
   const points = showGains ? gains(props.values) : props.values
   const data = points.map((v, i): [number, number | null] => [bucketStart(props.timestamps[i], props.interval), v])
   const series: Options['series'] = showGains
-    ? [{ type: 'column', name: info.value.label, data, ...trendColors(metric) }]
+    ? [{ type: 'column', name: info.value.label, data, ...trendColors() }]
     : [{ type: 'area', name: info.value.label, data, color: accentColor(), fillOpacity: 0.25, threshold: null, marker: { enabled: false } }]
   return {
     chart: { height: 220, backgroundColor: 'transparent' },

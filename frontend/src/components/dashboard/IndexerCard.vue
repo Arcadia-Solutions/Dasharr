@@ -12,7 +12,7 @@
       <Tag v-if="indexer.error" v-tooltip.top="indexer.error" severity="danger" value="error" />
     </div>
     <template v-if="overview">
-      <SparkLine :metric :values="overview.values" />
+      <SparkLine :values="overview.values" />
       <div class="row">
         <i v-tooltip.top="metricInfo(metric).label" :class="metricInfo(metric).icon" class="metric-icon" />
         <span class="value">
@@ -27,7 +27,7 @@
           <i v-tooltip.top="metricInfo(extra.metric).label" :class="metricInfo(extra.metric).icon" />
           <div class="stack">
             <span v-tooltip.top="'Current value'" class="main">{{ formatMetric(extra.metric, extra.value.current) }}</span>
-            <span v-tooltip.top="'Change over the period'" class="delta" :class="trendClass(extra.metric, extra.value.change) || 'muted'">{{
+            <span v-tooltip.top="'Change over the period'" class="delta" :class="trendClass(extra.value.change) || 'muted'">{{
               formatMetric(extra.metric, extra.value.change, true)
             }}</span>
           </div>

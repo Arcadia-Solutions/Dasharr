@@ -2,11 +2,11 @@
   <div class="card tile">
     <span class="label"><i :class="metricInfo(metric).icon" /> {{ metricInfo(metric).label }}</span>
     <span class="value">{{ formatMetric(metric, lastValue(values)) }}</span>
-    <span class="change" :class="trendClass(metric, change) || 'muted'">
+    <span class="change" :class="trendClass(change) || 'muted'">
       <i v-if="change !== 0" :class="change > 0 ? 'pi pi-arrow-up' : 'pi pi-arrow-down'" />
       {{ formatMetric(metric, change, true) }}
     </span>
-    <SparkLine :metric :values :height="32" />
+    <SparkLine :values :height="32" />
   </div>
 </template>
 <script setup lang="ts">
