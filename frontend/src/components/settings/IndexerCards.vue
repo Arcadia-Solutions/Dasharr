@@ -96,8 +96,8 @@ onMounted(fetchIndexers)
 }
 .indexer {
   /* the tab panel has the same background as .card, lift the cards off it */
-  background-color: #27272a;
-  border-color: #ffffff1f;
+  background-color: var(--background-raised);
+  border-color: color-mix(in srgb, var(--fg) 12%, transparent);
   display: flex;
   flex-direction: column;
   gap: 10px;

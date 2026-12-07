@@ -5,6 +5,7 @@
         <RouterLink class="app-name" to="/"> Dasharr </RouterLink>
       </div>
       <div class="right">
+        <Button :icon="dark ? 'pi pi-sun' : 'pi pi-moon'" size="small" @click="dark = !dark" />
         <RouterLink to="/settings">
           <Button icon="pi pi-cog" size="small" />
         </RouterLink>
@@ -14,6 +15,13 @@
 </template>
 <script lang="ts" setup>
 import { Button } from 'primevue'
+import { ref, watch } from 'vue'
+
+const dark = ref(document.documentElement.classList.contains('darkmode'))
+watch(dark, (isDark) => {
+  document.documentElement.classList.toggle('darkmode', isDark)
+  localStorage.setItem('theme', isDark ? 'dark' : 'light')
+})
 </script>
 <style scoped>
 #nav-bar-container {
@@ -30,6 +38,11 @@ import { Button } from 'primevue'
   width: 95%;
   padding: 10px;
   border-radius: 10px;
+}
+.right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 .app-name {
   font-weight: bolder;

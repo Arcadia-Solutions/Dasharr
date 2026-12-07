@@ -3,10 +3,20 @@
 
 :root {
   --negative-color: #f97316;
+  --background-app: #f4f4f5;
+  --background-primary: #ffffff;
+  --background-raised: #f4f4f5;
+  --fg: #18181b;
+}
+.darkmode {
+  --background-app: #2d2d2d;
+  --background-primary: #18181b;
+  --background-raised: #27272a;
+  --fg: #ffffff;
 }
 #app {
-  background-color: #2d2d2d;
-  color: white;
+  background-color: var(--background-app);
+  color: var(--fg);
   min-height: 100vh;
 }
 .p-tabs {
@@ -36,15 +46,30 @@
 .card {
   display: block;
   background-color: var(--background-primary);
-  border: 1px solid #ffffff10;
+  border: 1px solid color-mix(in srgb, var(--fg) 6%, transparent);
   border-radius: 12px;
   padding: 16px;
   color: inherit;
   text-decoration: none;
-  transition: border-color 0.15s;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
 }
 a.card:hover {
   border-color: var(--p-primary-color);
+  /* thicker outline without shifting the layout */
+  box-shadow: 0 0 0 1px var(--p-primary-color);
+}
+/* highcharts sets these as svg attributes / inline styles, follow the theme instead */
+.highcharts-axis-labels text {
+  fill: color-mix(in srgb, var(--fg) 80%, transparent) !important;
+}
+.highcharts-axis-line,
+.highcharts-tick {
+  stroke: color-mix(in srgb, var(--fg) 19%, transparent);
+}
+.highcharts-grid-line {
+  stroke: color-mix(in srgb, var(--fg) 8%, transparent);
 }
 .muted {
   opacity: 0.6;

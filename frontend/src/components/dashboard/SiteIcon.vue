@@ -23,7 +23,7 @@ watch(src, () => (failed.value = false))
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: #ffffff20;
+  background-color: color-mix(in srgb, var(--fg) 12%, transparent);
   font-size: 0.75em;
   font-weight: bold;
 }

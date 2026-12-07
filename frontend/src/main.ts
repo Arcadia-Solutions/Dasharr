@@ -10,15 +10,14 @@ import Tooltip from 'primevue/tooltip'
 import Highcharts from 'highcharts'
 import HighchartsVue from 'highcharts-vue'
 
-// dark theme: the default axis labels (#666) are barely readable on the dark cards
-const axis = { labels: { style: { color: '#d4d4d8' } }, lineColor: '#ffffff30', tickColor: '#ffffff30', gridLineColor: '#ffffff14' }
+// axis colors follow the theme, see main.css
 Highcharts.setOptions({
   lang: {
     locale: 'en',
   },
-  xAxis: axis,
-  yAxis: axis,
 })
+
+if (localStorage.getItem('theme') === 'light') document.documentElement.classList.remove('darkmode')
 
 const app = createApp(App)
 

@@ -123,12 +123,14 @@ watch(sites, fetchStats)
   gap: 6px;
   padding: 6px 14px;
   border-radius: 999px;
-  border: 1px solid #ffffff20;
+  border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
   color: inherit;
   text-decoration: none;
 }
 .tab:hover {
   border-color: var(--p-primary-color);
+  /* thicker outline without shifting the layout */
+  box-shadow: 0 0 0 1px var(--p-primary-color);
 }
 .tab.active {
   background-color: var(--p-primary-color);

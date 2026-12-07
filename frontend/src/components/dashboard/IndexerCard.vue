@@ -75,7 +75,7 @@ const warned = computed(() => props.overview?.warned ?? null)
 .extras {
   display: flex;
   gap: 24px;
-  border-top: 2px solid #ffffff18;
+  border-top: 2px solid color-mix(in srgb, var(--fg) 9%, transparent);
   margin-top: 6px;
   padding-top: 14px;
 }
