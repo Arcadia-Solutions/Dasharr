@@ -7,7 +7,7 @@ Dashboard of your indexers' usage
   </a>
 </p>
 
-![header](media/preview.png)
+![Dashboard](media/screenshots/dashboard.webp)
 
 ## Why ?
 
@@ -17,6 +17,13 @@ We often times don't realize the evolution of the stats on torrent indexers, thi
 - see the impact of new uploads
 - have a clearer view of how much bounty can be spent on requests every n days
 - because it's cool
+
+## Screenshots
+
+| | |
+|:---:|:---:|
+| ![Per-indexer stats](media/screenshots/indexer-overview.webp)<br><sub>Every stat of an indexer with its trend over the selected period</sub> | ![Per-interval changes](media/screenshots/indexer-charts.webp)<br><sub>Daily, weekly or monthly changes, with a tooltip on hover</sub> |
+| ![Dashboard over a year](media/screenshots/dashboard-values.webp)<br><sub>All indexers at a glance, here as weekly totals over a year</sub> | ![Settings, light and dark themes](media/screenshots/settings.webp)<br><sub>Indexer settings, in the light and dark themes</sub> |
 
 ## Quickstart
 
