@@ -1,13 +1,16 @@
 <template>
   <main class="page">
-    <PeriodToolbar>
-      <Select v-model="cardMetric" v-tooltip.top="'Card graph'" :options="metricOptions" optionLabel="label" optionValue="value" size="small" />
-    </PeriodToolbar>
     <ProgressSpinner v-if="!sites || (sites.length && !stats)" />
     <div v-else-if="sites.length === 0" class="card empty">No indexer has data yet. <RouterLink to="/settings">Set them up in the settings</RouterLink></div>
-    <div v-else class="grid">
-      <IndexerCard v-for="site in sites" :key="site.id" :indexer="site" :overview="stats?.get(site.id)" :query="route.query" :metric="cardMetric" />
-    </div>
+    <template v-else>
+      <TransferPies v-if="stats" :sites :stats />
+      <PeriodToolbar class="toolbar">
+        <Select v-model="cardMetric" v-tooltip.top="'Card graph'" :options="metricOptions" optionLabel="label" optionValue="value" size="small" />
+      </PeriodToolbar>
+      <div class="grid">
+        <IndexerCard v-for="site in sites" :key="site.id" :indexer="site" :overview="stats?.get(site.id)" :query="route.query" :metric="cardMetric" />
+      </div>
+    </template>
   </main>
 </template>
 <script setup lang="ts">
@@ -21,6 +24,7 @@ import { toStatsRequest } from '@/services/period'
 import { usePeriod } from '@/composables/usePeriod'
 import PeriodToolbar from '@/components/dashboard/PeriodToolbar.vue'
 import IndexerCard from '@/components/dashboard/IndexerCard.vue'
+import TransferPies from '@/components/dashboard/TransferPies.vue'
 
 const route = useRoute()
 const { range, interval } = usePeriod()
@@ -67,6 +71,10 @@ watch(sites, fetchStats)
   display: flex;
   flex-direction: column;
   gap: 16px;
+  padding-bottom: 32px;
+}
+.page .toolbar {
+  justify-content: center;
 }
 .grid {
   display: grid;

@@ -64,10 +64,18 @@ export interface IndexerEnriched {
  */
 export interface IndexerOverview {
     'bonus_points'?: ValueChange | null;
+    /**
+     * Real download when the site tracks it, raw download otherwise
+     */
+    'downloaded'?: ValueChange | null;
     'indexer_id': number;
     'metric'?: ValueChange | null;
     'ratio'?: ValueChange | null;
     'scraped_at': Array<string>;
+    /**
+     * Real upload when the site tracks it (excludes upload bought with bonus points), raw upload otherwise
+     */
+    'uploaded'?: ValueChange | null;
     /**
      * The requested metric, one value per interval
      */

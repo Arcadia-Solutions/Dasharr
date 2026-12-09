@@ -219,6 +219,10 @@ pub struct IndexerOverview {
     pub metric: Option<ValueChange>,
     pub ratio: Option<ValueChange>,
     pub bonus_points: Option<ValueChange>,
+    /// Real upload when the site tracks it (excludes upload bought with bonus points), raw upload otherwise
+    pub uploaded: Option<ValueChange>,
+    /// Real download when the site tracks it, raw download otherwise
+    pub downloaded: Option<ValueChange>,
     /// Last known warning status in the period
     pub warned: Option<bool>,
 }
@@ -236,6 +240,10 @@ impl IndexerOverview {
                 let series = |m: StatMetric| -> Vec<Option<f64>> {
                     profiles.iter().map(|p| m.value(&p.profile)).collect()
                 };
+                let real_or_raw = |real: StatMetric, raw: StatMetric| {
+                    ValueChange::from_values(&series(real))
+                        .or_else(|| ValueChange::from_values(&series(raw)))
+                };
                 let values = series(metric);
                 IndexerOverview {
                     indexer_id,
@@ -243,6 +251,8 @@ impl IndexerOverview {
                     metric: ValueChange::from_values(&values),
                     ratio: ValueChange::from_values(&series(StatMetric::Ratio)),
                     bonus_points: ValueChange::from_values(&series(StatMetric::BonusPoints)),
+                    uploaded: real_or_raw(StatMetric::UploadedReal, StatMetric::Uploaded),
+                    downloaded: real_or_raw(StatMetric::DownloadedReal, StatMetric::Downloaded),
                     warned: profiles.iter().rev().find_map(|p| p.profile.warned),
                     values,
                 }

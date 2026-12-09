@@ -1,5 +1,6 @@
 <template>
-  <highcharts :options="options" />
+  <!-- chart.update merges options, so area-only ones (threshold: null) would leak into columns: remount per mode -->
+  <highcharts :key="chartMode" :options="options" />
 </template>
 <script setup lang="ts">
 import { computed } from 'vue'

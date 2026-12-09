@@ -64,6 +64,9 @@ a.card:hover {
 .highcharts-axis-labels text {
   fill: color-mix(in srgb, var(--fg) 80%, transparent) !important;
 }
+.highcharts-data-label text {
+  fill: var(--fg) !important;
+}
 .highcharts-axis-line,
 .highcharts-tick {
   stroke: color-mix(in srgb, var(--fg) 19%, transparent);
