@@ -64,7 +64,7 @@ EXPOSE 80
 
 ENTRYPOINT ["/usr/bin/tini", "--"]
 
-CMD ["sh", "-c", "\
+CMD ["bash", "-c", "\
     cd /usr/local/bin/ && ./dasharr_backend & \
     nginx -g 'daemon off;' & \
-    wait"]
+    wait -n"]
